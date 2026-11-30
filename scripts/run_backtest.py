@@ -36,7 +36,8 @@ cal = wide["Open"].index
 dates = cal[(cal >= START) & (cal <= END)]
 sl = slice(dates[0], dates[-1])
 
-items = pd.read_parquet(P / "dart_bodies.parquet").rename(columns={"stock_code_univ": "stock_code"})
+items = pd.read_parquet(P / "dart_bodies.parquet")
+items["stock_code"] = items["stock_code_univ"]  # DART 응답에도 stock_code 열이 있어 rename하면 열 이름이 중복됨
 items["available_date"] = available_dates(items["rcept_dt"], cal)
 
 client = LLMClient(cfg["llm"], ROOT / "cache")

@@ -1,0 +1,21 @@
+{
+  "start": "2025-02-03",
+  "end": "2025-02-28",
+  "codes": [
+    "005930",
+    "000660",
+    "055550"
+  ],
+  "max_items": 5,
+  "max_body_chars": 1500,
+  "git": "58b5bf7add9485cc633153d9f8a19729871b7640",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "ollama": "0.6.3",
+    "pydantic": "2.14.4"
+  },
+  "n_calls": 23,
+  "parse_fail_rate": 0.0,
+  "risk_free_rate_note": "config TODO → 0으로 계산"
+}

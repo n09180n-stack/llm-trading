@@ -1,0 +1,55 @@
+# 공통 설정. 확인되지 않은 값은 TODO로 둔다 (절대 규칙 4).
+seed: 42
+
+universe:
+  market: KOSPI
+  size: 30                 # TODO: 축소안(15~20) 여부 사용자 결정
+  exclude_preferred: true
+
+periods:                   # TODO: probe_cutoff 결과 후 사용자 확인
+  pre: null
+  buffer: null
+  post: null
+
+data:
+  backtest_start: "2025-01-02"
+  backtest_end: "2026-11-26"   # marcap 최신일
+  universe_source: marcap      # FinanceData/marcap, 2025-01-02 순위만 사용 (2026-09-14 이후 marcap 종가가 FDR·pykrx와 불일치 — 원인 미확인)
+  price_source: FinanceDataReader  # pykrx 기본값과 일치 확인, 수정주가(과거를 기업행사 비율로 소급 조정)로 판단
+
+pit:
+  decision_time: "15:30"
+  fill: next_open
+  window_days: 3
+  max_input_tokens: null   # TODO: num_ctx 정한 뒤 결정
+
+llm:
+  host: http://localhost:11434
+  model_tag: qwen2.5:7b-instruct
+  quantization: Q4_K_M     # `ollama show` 확인(2026-11-30, id 845dbda0ea48, 7.6B, ctx 32768, Ollama 0.40.19)
+  temperature: 0
+  seed: 42
+  num_ctx: 8192            # TODO: 처리량 실측 후 확정
+  max_retries: 2
+  skip_no_info_days: true
+
+costs:                     # 공식 자료 확인 후 출처와 함께 기입
+  # 한국투자증권 뱅키스(비대면) 계좌, HTS/모바일/API, KRX 주문 요율 0.0140527% (2025-10-27 기준 수수료표,
+  # securities.koreainvestment.com/main/customer/guide/_static/TF04ae010000.jsp). API 주문은 HTS와 동일(eFriend Expert 안내).
+  # 유관기관제비용 포함 여부는 페이지에 명시 없음. 모의투자 실제 부과 여부는 KIS 키 발급 후 체결 내역으로 확인.
+  commission_buy: 0.000140527
+  commission_sell: 0.000140527
+  sell_tax:                # KOSPI 매도 시 증권거래세+농어촌특별세 합계
+    2025: 0.0015           # 거래세 0% + 농특세 0.15%
+    2026: 0.0020           # 2026-01-01 양도분부터 거래세 0.05% + 농특세 0.15% (출처: 세무신문 taxtimes.co.kr/news/article.html?no=272624, 법령 원문 미대조)
+  slippage_bp: 5           # 매수·매도 각각, 사용자 결정(2026-11-30) — 대형주 시가 체결 가정의 보수값
+
+risk_free_rate: TODO
+
+dart:
+  # 본문 수집 대상(report_nm 정규식). 임원·대량보유 지분보고(목록의 약 55%)와 정기보고서 본문은 제외 — 제목만 사용
+  body_report_keywords: [주요사항보고서, 잠정, 단일판매, 공급계약, 유상증자, 무상증자, 자기주식, 배당, 타법인주식, 합병, 분할, 최대주주, 투자판단, 영업정지, 소송, 시설투자, 조회공시]
+  max_body_chars: 3000
+
+news:
+  source: TODO             # Phase 1 후보표 보고 후 사용자 선택
