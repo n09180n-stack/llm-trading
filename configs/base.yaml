@@ -20,7 +20,7 @@ pit:
 llm:
   host: http://localhost:11434
   model_tag: qwen2.5:7b-instruct
-  quantization: TODO       # `ollama show` 결과로 기입
+  quantization: Q4_K_M     # `ollama show` 확인(2026-11-30, id 845dbda0ea48, 7.6B, ctx 32768, Ollama 0.40.19)
   temperature: 0
   seed: 42
   num_ctx: 8192            # TODO: 처리량 실측 후 확정
