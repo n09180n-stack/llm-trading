@@ -36,10 +36,17 @@ llm:
 costs:                     # 공식 자료 확인 후 출처와 함께 기입
   commission_buy: TODO
   commission_sell: TODO
-  sell_tax: TODO
+  sell_tax:                # KOSPI 매도 시 증권거래세+농어촌특별세 합계
+    2025: 0.0015           # 거래세 0% + 농특세 0.15%
+    2026: 0.0020           # 2026-01-01 양도분부터 거래세 0.05% + 농특세 0.15% (출처: 세무신문 taxtimes.co.kr/news/article.html?no=272624, 법령 원문 미대조)
   slippage_bp: TODO
 
 risk_free_rate: TODO
+
+dart:
+  # 본문 수집 대상(report_nm 정규식). 임원·대량보유 지분보고(목록의 약 55%)와 정기보고서 본문은 제외 — 제목만 사용
+  body_report_keywords: [주요사항보고서, 잠정, 단일판매, 공급계약, 유상증자, 무상증자, 자기주식, 배당, 타법인주식, 합병, 분할, 최대주주, 투자판단, 영업정지, 소송, 시설투자, 조회공시]
+  max_body_chars: 3000
 
 news:
   source: TODO             # Phase 1 후보표 보고 후 사용자 선택
