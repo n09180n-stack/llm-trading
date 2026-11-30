@@ -11,6 +11,12 @@ periods:                   # TODO: probe_cutoff 결과 후 사용자 확인
   buffer: null
   post: null
 
+data:
+  backtest_start: "2025-01-02"
+  backtest_end: "2026-11-26"   # marcap 최신일
+  universe_source: marcap      # FinanceData/marcap, 2025-01-02 순위만 사용 (2026-09-14 이후 marcap 종가가 FDR·pykrx와 불일치 — 원인 미확인)
+  price_source: FinanceDataReader  # pykrx 기본값과 일치 확인, 수정주가(과거를 기업행사 비율로 소급 조정)로 판단
+
 pit:
   decision_time: "15:30"
   fill: next_open
