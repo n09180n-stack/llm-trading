@@ -1,0 +1,14 @@
+.venv/
+.env
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+cache/*
+!cache/.gitkeep
+logs/*
+!logs/.gitkeep
+*.parquet
+__pycache__/
+.pytest_cache/
+.ruff_cache/

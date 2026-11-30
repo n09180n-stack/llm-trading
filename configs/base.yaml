@@ -1,0 +1,39 @@
+# 공통 설정. 확인되지 않은 값은 TODO로 둔다 (절대 규칙 4).
+seed: 42
+
+universe:
+  market: KOSPI
+  size: 30                 # TODO: 축소안(15~20) 여부 사용자 결정
+  exclude_preferred: true
+
+periods:                   # TODO: probe_cutoff 결과 후 사용자 확인
+  pre: null
+  buffer: null
+  post: null
+
+pit:
+  decision_time: "15:30"
+  fill: next_open
+  window_days: 3
+  max_input_tokens: null   # TODO: num_ctx 정한 뒤 결정
+
+llm:
+  host: http://localhost:11434
+  model_tag: qwen2.5:7b-instruct
+  quantization: TODO       # `ollama show` 결과로 기입
+  temperature: 0
+  seed: 42
+  num_ctx: 8192            # TODO: 처리량 실측 후 확정
+  max_retries: 2
+  skip_no_info_days: true
+
+costs:                     # 공식 자료 확인 후 출처와 함께 기입
+  commission_buy: TODO
+  commission_sell: TODO
+  sell_tax: TODO
+  slippage_bp: TODO
+
+risk_free_rate: TODO
+
+news:
+  source: TODO             # Phase 1 후보표 보고 후 사용자 선택
