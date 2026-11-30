@@ -3,10 +3,12 @@
 원천 응답은 data/raw/dart/ 아래에 그대로 저장하고, 파일이 있으면 재호출하지 않는다(체크포인트).
 접수일(rcept_dt)은 날짜만 제공 → 시점 규칙상 '다음 거래일 결정부터 반영'은 pit_join에서 처리.
 """
+import html
 import io
 import json
 import logging
 import os
+import re
 import time
 import zipfile
 from pathlib import Path
@@ -79,6 +81,6 @@ def document_text(rcept_no: str, raw_dir: Path, max_chars: int) -> str:
     with zipfile.ZipFile(path) as z:
         for name in z.namelist():
             raw = z.read(name).decode("utf-8", errors="replace")
-            texts.append(" ".join(ElementTree.fromstring(raw).itertext()) if raw.lstrip().startswith("<?xml")
-                         else raw)
+            # DART 원문은 규격에 맞지 않는 XML이 많아 파서 대신 태그만 제거
+            texts.append(html.unescape(re.sub(r"<[^>]+>", " ", raw)))
     return " ".join(" ".join(texts).split())[:max_chars]
