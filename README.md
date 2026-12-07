@@ -44,3 +44,8 @@ LLM 호출 23회, JSON 파싱 실패 0. LLM −3.70% / 동일비중 보유 −0.
 알려진 문제: confidence가 대부분 0.7로 고정.
 
 `docs/spec.md`는 방향 전환 이전 명세로, 지식 컷오프 누수 연구 부분은 현재 범위에서 제외됨.
+
+## 최종 산출물
+- 한 페이지 요약 보고서: `reports/LLM_trading_one_page_summary.docx`
+- 최종 발표 PPT(Intro·Methods·Results·Conclusion): `reports/LLM_trading_final.pptx`
+- 생성 스크립트: `reports/build_deliverables.py` (`results/20261130_155746` 수치를 읽어 생성, python-pptx·python-docx 필요)
